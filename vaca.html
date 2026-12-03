@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOO VIRUS 🐄</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 60px 15px;
+}
+button {
+  padding: 18px;
+  margin: 10px;
+  font-size: 20px;
+  border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>🐄 MOO VIRUS</h1>
+<h2>¡LA VACA HA DESPERTADO!</h2>
+
+<button onclick="startCow()">ACTIVAR 🐄</button>
+<button onclick="stopCow()">PARAR</button>
+
+<audio id="cow" loop preload="auto">
+  <source src="https://www.soundjay.com/animal/cow-moo1.mp3"
+          type="audio/mpeg">
+</audio>
+
+<script>
+const cow = document.getElementById("cow");
+
+async function startCow() {
+  try {
+    cow.volume = 1;
+    await cow.play();
+  } catch (error) {
+    alert("No se pudo reproducir el sonido. Comprueba la conexión.");
+  }
+}
+
+function stopCow() {
+  cow.pause();
+  cow.currentTime = 0;
+}
+</script>
+
+</body>
+</html>
